@@ -30,4 +30,4 @@ export const INVITATION = {
 } as const;
 
 /* Google Apps Script Web App link (ends in /exec) that saves RSVPs and wishes */
-export const googleScriptUrl: string = "https://script.google.com/macros/s/AKfycbxUGeomexY58LmDbtIkElTcG5f6XTrzIorEX15LlRYQQnrSNGbBZO6k4gialPF83sAo/exec";
+export const googleScriptUrl: string = "https://script.google.com/macros/s/AKfycbyB6zS-rrwgYbvOQLxVv8E9nlHnt4PbHgKH1bgiE4h9VIF9LjsyAmyrPC0IkQGmWl_W/exec";
