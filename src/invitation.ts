@@ -28,3 +28,6 @@ export const INVITATION = {
     { name: "යේශානි", phone: "+94 74 260 3289" },
   ],
 } as const;
+
+/* Google Apps Script Web App link (ends in /exec) that saves RSVPs and wishes */
+export const googleScriptUrl: string = "https://script.google.com/macros/s/AKfycbxUGeomexY58LmDbtIkElTcG5f6XTrzIorEX15LlRYQQnrSNGbBZO6k4gialPF83sAo/exec";

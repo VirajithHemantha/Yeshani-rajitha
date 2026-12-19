@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Calendar, Clock } from "lucide-react";
-import { INVITATION } from "./invitation";
+import { INVITATION, googleScriptUrl } from "./invitation";
 import { guestFromLocation, inviteeForm } from "./guest";
 
 const backgroundMusic = "/handawaka-various-artists.mp3";
-const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbx6tVTRxM0Fjc10fR0a35PjSjb9JJN-9F7zDpxyJvVMhdZ3A-_rOkAV8x8Cwpeqfp5NLw/exec";
 
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
 
@@ -317,7 +315,7 @@ export default function WeddingInvitation() {
 
   const submitToGoogleSheet = async (payload: Record<string, string>) => {
     if (!googleScriptUrl) {
-      throw new Error("Google Script URL tl ilid ke;");
+      throw new Error("googleScriptUrl is not set in src/invitation.ts");
     }
 
     const response = await fetch(googleScriptUrl, {
@@ -325,8 +323,10 @@ export default function WeddingInvitation() {
       body: new URLSearchParams(payload),
     });
 
-    if (!response.ok) {
-      throw new Error("b,a,Su id¾:l fkdùh");
+    // Apps Script answers 200 even when saving failed, so check its own result
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      throw new Error(result.message || "Could not save");
     }
   };
 
@@ -345,7 +345,6 @@ export default function WeddingInvitation() {
         action: "rsvp",
         name: rsvpForm.name.trim(),
         guests: rsvpForm.guests,
-        dietaryNotes: "",
       });
 
       setRsvpStatus("success");
@@ -962,7 +961,7 @@ export default function WeddingInvitation() {
                         <p className={`text-base text-center ${rsvpStatus === "success" ? "text-gold-deep" : "text-red-700"}`}>
                           {rsvpStatus === "success"
                             ? "ඔබගේ පැමිණීම තහවුරු කිරීම සාර්ථකව යවා ඇත."
-                            : "කරුණාකර ඔබගේ නම ඇතුළත් කර නැවත උත්සාහ කරන්න."}
+                            : "යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න, නැතහොත් පහත අංකවලින් අප අමතන්න."}
                         </p>
                       )}
 
